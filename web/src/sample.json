@@ -1,0 +1,21 @@
+{
+  "people": [
+    {"id":"1","name":"Jon","lat":33.43,"lng":-117.61},
+    {"id":"2","name":"Mila","lat":33.45,"lng":-117.6},
+    {"id":"3","name":"Kat","lat":33.4,"lng":-117.59},
+    {"id":"4","name":"Emilia","lat":33.46,"lng":-117.65},
+    {"id":"5","name":"Robert","lat":33.5,"lng":-117.66},
+    {"id":"6","name":"Carla","lat":33.54,"lng":-117.76},
+    {"id":"7","name":"Joseph","lat":33.6,"lng":-117.65}
+  ],
+  "offers": [
+    {"ownerId":"2","title":"Rainbow chard","quantity":"4 big bunches","description":"Picked this morning. The stems are sweet, so cook those too.","wants":"Eggs or citrus","kind":"vegetable"},
+    {"ownerId":"3","title":"Backyard eggs","quantity":"2 dozen","description":"Six hens, no roosters, very spoiled. Mixed brown and blue shells.","wants":"Salad greens","kind":"animal"},
+    {"ownerId":"4","title":"Meyer lemons","quantity":"A full grocery bag","description":"The tree is out of control this winter. Thin skins, great for curd.","wants":"Anything leafy, or just take them","kind":"fruit"},
+    {"ownerId":"5","title":"Butternut squash","quantity":"5 medium","description":"Cured for three weeks and still storing well.","wants":"Honey or eggs","kind":"vegetable"},
+    {"ownerId":"6","title":"Wildflower honey","quantity":"3 pint jars","description":"From two hives up the canyon. Dark and a little spicy.","wants":"Avocados","kind":"animal"},
+    {"ownerId":"7","title":"Hass avocados","quantity":"About 20","description":"Hard now, ready in five or six days on the counter.","wants":"Honey or tomatoes","kind":"fruit"},
+    {"ownerId":"4","title":"Rosemary and thyme","quantity":"As much as you need","description":"Cut to order. Bring a jar with a little water.","wants":"Nothing, it needs pruning","kind":"vegetable"},
+    {"ownerId":"1","title":"Fuyu persimmons","quantity":"12","description":"The crunchy kind you can eat like an apple.","wants":"Winter greens","kind":"fruit"}
+  ]
+}
