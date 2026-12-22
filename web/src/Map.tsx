@@ -2,15 +2,16 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { useEffect, useRef } from "react";
 import type { Offer, Person } from "./data";
+import { artFor, groundFor } from "./Produce";
 
 const tiles = () => L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 15, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' });
 
-/** One marker per neighbor. Locations are rounded, so a circle shows the area and never a house. */
+/** One pin per neighbor, showing what they have. Locations are rounded, so a pin marks an area and never a house. */
 export function OffersMap({ me, offers, onPick }: { me: Person; offers: Offer[]; onPick: (offer: Offer) => void }) {
   const box = useRef<HTMLDivElement>(null), layer = useRef<L.LayerGroup>(null), pick = useRef(onPick);
   pick.current = onPick;
   useEffect(() => {
-    const map = L.map(box.current!, { scrollWheelZoom: false }).setView([me.lat, me.lng], 10);
+    const map = L.map(box.current!, { scrollWheelZoom: false }).setView([me.lat + 0.07, me.lng], 11);
     tiles().addTo(map);
     layer.current = L.layerGroup().addTo(map);
     return () => { map.remove(); };
@@ -18,12 +19,13 @@ export function OffersMap({ me, offers, onPick }: { me: Person; offers: Offer[];
   useEffect(() => {
     layer.current!.clearLayers();
     for (const group of Map.groupBy(offers, (o) => o.owner.id).values()) {
-      const { owner } = group[0]!, mine = owner.id === me.id;
-      const list = document.createElement("div");
-      const name = document.createElement("strong");
-      name.textContent = mine ? "You" : owner.name;
-      list.append(name, ...group.map((offer) => { const b = document.createElement("button"); b.textContent = offer.title; b.onclick = () => pick.current(offer); return b; }));
-      L.circleMarker([owner.lat, owner.lng], { radius: 13, color: "#fff", weight: 3, fillColor: mine ? "#23302a" : "#c8321f", fillOpacity: 1 }).bindPopup(list).addTo(layer.current!);
+      const first = group[0]!, { owner } = first, name = owner.id === me.id ? "You" : owner.name;
+      // artFor and groundFor return fixed values, never text that someone typed.
+      const icon = L.divIcon({ className: "pin", iconSize: [58, 66], iconAnchor: [29, 66], popupAnchor: [0, -62], html: `<span style="background:${groundFor(first.title, first.kind)}"><svg viewBox="0 0 200 200"><use href="#art-${artFor(first.title, first.kind)}"/></svg></span>` });
+      const list = document.createElement("div"), heading = document.createElement("strong");
+      heading.textContent = name;
+      list.append(heading, ...group.map((offer) => { const b = document.createElement("button"); b.textContent = offer.title; b.onclick = () => pick.current(offer); return b; }));
+      L.marker([owner.lat, owner.lng], { icon, alt: `${name}: ${group.map((o) => o.title).join(", ")}`, riseOnHover: true }).bindPopup(list).addTo(layer.current!);
     }
   }, [offers, me]);
   return <div ref={box} className="map" role="region" aria-label="Map of offers near you" />;
@@ -41,7 +43,7 @@ export function PickLocation({ value, onChange }: { value: { lat: number; lng: n
   }, []);
   useEffect(() => {
     if (!value) return;
-    mark.current ??= L.circleMarker([value.lat, value.lng], { radius: 13, color: "#fff", weight: 3, fillColor: "#c8321f", fillOpacity: 1 }).addTo(map.current!);
+    mark.current ??= L.circleMarker([value.lat, value.lng], { radius: 13, color: "#fff", weight: 3, fillColor: "#d42f17", fillOpacity: 1 }).addTo(map.current!);
     mark.current.setLatLng([value.lat, value.lng]);
   }, [value]);
   const locate = () => navigator.geolocation?.getCurrentPosition(({ coords }) => {

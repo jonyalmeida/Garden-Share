@@ -8,9 +8,10 @@ I first built this in 2020. In December 2026 I rebuilt it, because the old versi
 
 ## What it does
 
-- Lists offers near you, closest first, with search and type filters
-- Shows them on a map
-- Lets you post an offer and say what you'd like in return
+- Lays out offers near you like a market stall, closest first, with search and type filters
+- Puts a price tag on each one that says what the owner wants to trade for
+- Shows who's growing what on a map
+- Previews your offer as you write it, with artwork chosen from its name
 - Keeps a private conversation for each offer
 
 ## How it works
